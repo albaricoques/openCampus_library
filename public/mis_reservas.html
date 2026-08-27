@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Reservas - OpenCampus Library</title>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo-container">
+            <h1>OpenCampus Library</h1>
+            <span class="icon-placeholder"><img src="images/libro-cubierta-abierta (1).png" alt=""></span>
+        </div>
+        <a href="index.html" class="nav-btn" style="text-decoration: none;">
+            <span class="icon-placeholder"><img src="images/flecha-izquierda.png" alt=""></span> Regresar al inicio
+        </a>
+    </header>
+
+    <main class="main-content" style="flex-direction: column;">
+        
+        <!-- Tabla: Reservas Pendientes -->
+        <section class="table-section">
+            <div class="table-header">
+                <div class="table-title">
+                    <span><img src="images/hora-en-punto.png" alt=""></span> Reservas pendientes
+                </div>
+                <div class="table-info">
+                    <!-- [AQUÍ TU ÍCONO: Información (i)] -->
+                    <span><img src="images/informacion.png" alt=""></span> Recuerde que si no retira sus libros en las 48 horas después de haber solicitado su reserva, se cancelarán automáticamente.
+                </div>
+            </div>
+            <div class="table-scroll">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID de reserva</th>
+                            <th>Nombre del libro</th>
+                            <th>ID del estudiante</th>
+                            <th>Fecha de reserva</th>
+                            <th>Fecha de devolución</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-pendientes">
+                        <!-- Filas dinámicas JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Tabla: Reservas Activas -->
+        <section class="table-section" style="margin-top: 40px;">
+            <div class="table-header">
+                <div class="table-title">
+                    <span><img src="images/comenta-alt-check.png" alt=""></span> Reservas activas
+                </div>
+                <div class="table-info">
+                    <span><img src="images/informacion.png" alt=""></span> Recuerde que si no devuelve sus libros antes de que expire la fecha de devolución, se le aplicará un importe extra. <a href="#" style="color: white;">Saber más</a>
+                </div>
+            </div>
+            <div class="table-scroll">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID de reserva</th>
+                            <th>Nombre del libro</th>
+                            <th>ID del estudiante</th>
+                            <th>Fecha de reserva</th>
+                            <th>Fecha de devolución</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-activas">
+                        <!-- Filas dinámicas JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="./js/reservas.js"></script>
+</body>
+</html>

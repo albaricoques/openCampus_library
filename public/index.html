@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenCampus Library</title>
+    <!-- Importando la fuente Instrument Sans desde Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Vinculando nuestro CSS -->
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="main-header">
+        <div class="logo-container">
+            <h1>OpenCampus Library</h1>
+            <span class="icon-placeholder"><img src="images/libro-cubierta-abierta (1).png" alt=""></span> 
+        </div>
+        <nav class="header-nav">
+            <button class="nav-btn" id="btn-mis-reservas">
+                <span class="icon-placeholder"><img src="images/marca.png" alt=""></span> Mis Reservas
+            </button>
+            <button class="nav-btn" id="btn-login-admin">
+                <span class="icon-placeholder"><img src="images/herramientas.png" alt=""></span> Ingresar Como Admin
+            </button>
+        </nav>
+    </header>
+
+    <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+    <main class="main-content">
+        
+        <!-- SIDEBAR: Filtros de Búsqueda -->
+        <aside class="sidebar-filters">
+            <div class="filter-group">
+                <label>Buscar por título</label>
+                <div class="input-with-icon">
+                    <input type="text" placeholder="Desarrollo de Interfaces" id="search-title">
+                    <span class="icon-search"><img src="images/busqueda.png" alt=""></span>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label>Buscar por ID</label>
+                <div class="input-with-icon">
+                    <input type="text" placeholder="L-0000" id="search-id">
+                    <span class="icon-search"><img src="images/busqueda.png" alt=""></span>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label>Categorías</label>
+                <div class="category-grid">
+                    <button class="category-btn active">Todos</button>
+                    <button class="category-btn">Marketing</button>
+                    <button class="category-btn">Programación</button>
+                    <button class="category-btn">Negocios</button>
+                    <button class="category-btn">Diseño</button>
+                    <button class="category-btn">Administración</button>
+                    <button class="category-btn">Ingeniería</button>
+                    <button class="category-btn">Idiomas</button>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label>Ordenar por</label>
+                <p class="sub-label">Número de páginas</p>
+                <div class="radio-group">
+                    <label><input type="radio" name="sort-order" value="menor"> Menor</label>
+                    <label><input type="radio" name="sort-order" value="mayor"> Mayor</label>
+                </div>
+                
+                <p class="sub-label">Fecha de publicación</p>
+                <div class="radio-group">
+                    <label><input type="radio" name="sort-order" value="reciente"> Más reciente</label>
+                    <label><input type="radio" name="sort-order" value="antiguo"> Más antiguo</label>
+                </div>
+
+                <p class="sub-label">Disponibilidad</p>
+                <div class="radio-group">
+                    <label><input type="radio" name="sort-order" value="mas"> Más copias</label>
+                    <label><input type="radio" name="sort-order" value="menos"> Menos copias</label>
+                </div>
+
+                <p class="sub-label">Orden alfabético</p>
+                <div class="radio-group">
+                    <label><input type="radio" name="sort-order" value="asc"> A-Z</label>
+                    <label><input type="radio" name="sort-order" value="desc"> Z-A</label>
+                </div>
+            </div>
+        </aside>
+
+        <!-- SECCIÓN: Lista de Libros -->
+        <section class="books-container" id="books-list">
+
+        </section>
+    </main>
+    <!-- ==================== MODAL DE RESERVA ==================== -->
+    <div id="modal-reserva" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="btn-close" id="btn-cerrar-modal">
+                <span><img src="images/cruz.png" alt=""></span>
+            </button>
+            
+            <!-- Estado 1: Pedir ID -->
+            <div id="modal-state-input">
+                <h2>Ingrese su ID:</h2>
+                <input type="text" id="input-estudiante-id" placeholder="Ej: OC12345678">
+                <button class="btn-primary" id="btn-enviar-reserva">Enviar</button>
+                <p id="modal-feedback" class="feedback-msg"></p>
+            </div>
+
+            <!-- Estado 2: Éxito -->
+            <div id="modal-state-success" class="hidden">
+                <p class="success-text" id="success-msg">Solicitud de reserva enviada.</p>
+                <a href="#" class="link-reservas" id="link-mis-reservas">Ver mis reservas</a>
+            </div>
+        </div>
+    </div>
+    <!-- ==================== MODAL DE LOGIN ADMIN ==================== -->
+    <div id="modal-login-admin" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="btn-close" id="btn-cerrar-login">
+                <span><img src="images/cruz.png" alt=""></span>
+            </button>
+            
+            <h2>Acceso Administrativo</h2>
+            <div style="text-align: left; margin-bottom: 15px;">
+                <label style="font-size: 14px; color: var(--text-dim); margin-bottom: 5px; display: block;">ID de Administrador:</label>
+                <input type="text" id="input-admin-id" placeholder="Ej: AD12345678" style="width: 100%; padding: 12px; background-color: #2b1f1f; border: 1px solid var(--border-color); color: var(--text-main); border-radius: 4px;">
+            </div>
+            
+            <div style="text-align: left; margin-bottom: 20px;">
+                <label style="font-size: 14px; color: var(--text-dim); margin-bottom: 5px; display: block;">Contraseña:</label>
+                <input type="password" id="input-admin-pass" placeholder="Ingrese su contraseña" style="width: 100%; padding: 12px; background-color: #2b1f1f; border: 1px solid var(--border-color); color: var(--text-main); border-radius: 4px;">
+            </div>
+
+            <button class="btn-primary" id="btn-enviar-login">Ingresar</button>
+            <p id="login-feedback" class="feedback-msg"></p>
+        </div>
+    </div>
+    <!-- ==================== MODAL ACCESO MIS RESERVAS ==================== -->
+    <div id="modal-acceso-reservas" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="btn-close" id="btn-cerrar-acceso">
+                <!-- [AQUÍ TU ÍCONO: X de cerrar] -->
+                <span><img src="images/cruz.png" alt=""></span>
+            </button>
+            
+            <h2>Ingrese su ID para ver sus reservas:</h2>
+            <div style="text-align: left; margin-bottom: 20px;">
+                <input type="text" id="input-acceso-id" placeholder="Ej: OC12345678" style="width: 100%; padding: 12px; background-color: #2b1f1f; border: 1px solid var(--border-color); color: var(--text-main); border-radius: 4px;">
+            </div>
+
+            <button class="btn-primary" id="btn-enviar-acceso">Acceder</button>
+            <p id="acceso-feedback" class="feedback-msg"></p>
+        </div>
+    </div>
+    <script src="./js/main.js"></script>
+</body>
+</html>

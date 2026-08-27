@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin - OpenCampus Library</title>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo-container">
+            <h1>OpenCampus Library</h1>
+            <span class="icon-placeholder"><img src="images/libro-cubierta-abierta (1).png" alt=""></span>
+        </div>
+        <button id="btn-logout" class="nav-btn">
+            <span class="icon-placeholder"><img src="images/flecha-izquierda.png" alt=""></span> Regresar al inicio
+        </button>
+    </header>
+
+    <main class="main-content" style="flex-direction: column;">
+        
+        <!-- PESTAÑAS (TABS) -->
+        <div class="tabs-header">
+            <button class="tab-btn active" id="tab-btn-reservas">Reservas</button>
+            <button class="tab-btn" id="tab-btn-libros">Libros</button>
+        </div>
+
+        <!-- ==================== VISTA: RESERVAS ==================== -->
+        <div id="view-reservas" class="tab-content active">
+            <!-- Tabla 1: Solicitudes (Pendientes) -->
+            <section class="table-section">
+                <div class="table-header">
+                    <div class="table-title">
+                        <span><img src="images/sobre.png" alt=""></span> Solicitudes de reserva
+                    </div>
+                    <div class="table-info" style="gap: 15px;">
+                        <strong>Buscar por ID:</strong>
+                        <input type="text" id="search-admin-reservas" placeholder="Reserva, Libro o Estudiante" style="padding: 5px; background: #2b1f1f; color: white; border: none; border-radius: 4px;">
+                    </div>
+                </div>
+                <div class="table-scroll">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID de reserva</th>
+                                <th>ID de libro</th>
+                                <th>ID del estudiante</th>
+                                <th>Fecha de reserva</th>
+                                <th>Fecha de devolución</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-admin-pendientes"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Tabla 2: Activas -->
+            <section class="table-section" style="margin-top: 40px;">
+                <div class="table-header">
+                    <div class="table-title">
+                        <!-- [AQUÍ TU ÍCONO: Check (Visto bueno)] -->
+                        <span><img src="images/comenta-alt-check.png" alt=""></span> Reservas activas
+                    </div>
+                </div>
+                <div class="table-scroll">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID de reserva</th>
+                                <th>ID de libro</th>
+                                <th>ID del estudiante</th>
+                                <th>Fecha de reserva</th>
+                                <th>Fecha de devolución</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-admin-activas"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== VISTA: LIBROS ==================== -->
+        <div id="view-libros" class="tab-content">
+            
+            <!-- Columna Izquierda: Formulario Agregar -->
+            <section class="table-section" style="flex: 1; border-right: none; border-top-right-radius: 0; border-bottom-right-radius: 0; padding: 20px;">
+                <h3 style="margin-bottom: 20px;">Agregar libros</h3>
+                <form id="form-add-book">
+                    <label style="color: var(--text-dim); font-size: 14px;">Título:</label>
+                    <input type="text" id="add-titulo" required style="width: 100%; padding: 10px; margin-bottom: 15px; background: #2b1f1f; border: none; color: white; border-radius: 4px;">
+                    
+                    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                        <div style="flex: 1;">
+                            <label style="color: var(--text-dim); font-size: 14px;">Categoría:</label>
+                            <select id="add-categoria" required style="width: 100%; padding: 10px; background: #2b1f1f; border: none; color: white; border-radius: 4px;">
+                                <option value="Programación">Programación</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Negocios">Negocios</option>
+                                <option value="Diseño">Diseño</option>
+                                <option value="Administración">Administración</option>
+                                <option value="Ingeniería">Ingeniería</option>
+                                <option value="Idiomas">Idiomas</option>
+                            </select>
+                        </div>
+                        <div style="flex: 1;">
+                            <label style="color: var(--text-dim); font-size: 14px;">Fecha de publicación:</label>
+                            <input type="date" id="add-fecha" required style="width: 100%; padding: 10px; background: #2b1f1f; border: none; color: white; border-radius: 4px;">
+                        </div>
+                        <div style="flex: 1;">
+                            <label style="color: var(--text-dim); font-size: 14px;">Núm. pag.:</label>
+                            <input type="number" id="add-paginas" required style="width: 100%; padding: 10px; background: #2b1f1f; border: none; color: white; border-radius: 4px;">
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                        <div style="flex: 3;">
+                            <label style="color: var(--text-dim); font-size: 14px;">Sinopsis:</label>
+                            <textarea id="add-sinopsis" required rows="3" style="width: 100%; padding: 10px; background: #2b1f1f; border: none; color: white; border-radius: 4px; resize: none;"></textarea>
+                        </div>
+                        <div style="flex: 1;">
+                            <label style="color: var(--text-dim); font-size: 14px;">Stock ini.:</label>
+                            <input type="number" id="add-stock" required min="0" style="width: 100%; padding: 10px; background: #2b1f1f; border: none; color: white; border-radius: 4px;">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="width: 100%;">Agregar</button>
+                    <p id="msg-add-book" class="feedback-msg" style="margin-top: 10px; padding: 10px; background: var(--notification-success); border-radius: 4px; display: none;">
+                        <!-- [AQUÍ TU ÍCONO: Info (i)] -->
+                        <span><img src="images/informacion.png" alt=""></span> Libro agregado, ID: L-0003
+                    </p>
+                </form>
+            </section>
+
+            <!-- Columna Derecha: Tabla de Libros -->
+            <section class="table-section" style="flex: 1.5; border-top-left-radius: 0; border-bottom-left-radius: 0;">
+                <div class="table-header">
+                    <div class="table-info" style="width: 100%; justify-content: flex-start; gap: 15px;">
+                        <strong>Buscar libros por ID:</strong>
+                        <input type="text" id="search-admin-libros" style="padding: 5px; background: #2b1f1f; color: white; border: none; border-radius: 4px; width: 200px;">
+                    </div>
+                </div>
+                <div class="table-scroll">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID de libro</th>
+                                <th>Nombre del libro</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-admin-inventario"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Modal Auxiliar Confirmaciones/Detalles -->
+    <div id="modal-admin-dinamico" class="modal-overlay hidden">
+        <div class="modal-content" id="modal-admin-cuerpo">
+            <!-- Se inyectará por JS -->
+        </div>
+    </div>
+
+    <!-- Script exclusivo del admin -->
+    <script src="./js/admin.js"></script>
+</body>
+</html>

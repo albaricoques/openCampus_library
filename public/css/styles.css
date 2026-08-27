@@ -1,0 +1,526 @@
+/* Archivo: public/css/styles.css */
+
+/* 1. VARIABLES GLOBALES (Tu paleta de colores) */
+:root {
+    --bg-main: #150000;
+    --bg-container: #070000;
+    --btn-primary: #410101;
+    --border-color: rgba(255, 255, 255, 0.2); /* 20% transparencia */
+    --text-main: #ffffff;
+    --text-dim: rgba(255, 255, 255, 0.8); /* 80% transparencia para estado inactivo */
+    --icon-color: #ffffff;
+    --table-bg-1: #070000;
+    --table-bg-2: #1D0000;
+    --notification-success: #404C40;
+    --notification-error: #7D3636;
+    
+    --font-main: 'Instrument Sans', sans-serif;
+}
+
+/* 2. RESET Y ESTILOS BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-main);
+}
+
+/* Utilidad global: oculta cualquier elemento que la tenga, sin importar su otra clase */
+.hidden {
+    display: none !important;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 3. HEADER */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-container h1 {
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.header-nav {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s;
+}
+
+.nav-btn:hover {
+    color: var(--text-main);
+}
+
+/* 4. LAYOUT PRINCIPAL (Grid) */
+.main-content {
+    display: flex;
+    flex: 1;
+    padding: 40px;
+    gap: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* 5. SIDEBAR Y FILTROS */
+.sidebar-filters {
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-dim);
+    font-size: 14px;
+}
+
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-with-icon input {
+    width: 100%;
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 10px 35px 10px 15px;
+    border-radius: 4px;
+    outline: none;
+}
+
+.input-with-icon .icon-search {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    color: var(--text-dim);
+    pointer-events: none;
+}
+
+.input-with-icon .icon-search img {
+    width: 18px;
+    height: 18px;
+    display: block;
+}
+
+/* Íconos genéricos (header, tablas, etc.) */
+.icon-placeholder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-placeholder img {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+/* Categorías (Grid de botones) */
+.category-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.category-btn {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-dim);
+    padding: 8px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.category-btn:hover, .category-btn.active {
+    background-color: var(--border-color);
+    color: var(--text-main);
+}
+
+/* Radios de ordenamiento */
+.sub-label {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+.radio-group {
+    display: flex;
+    gap: 15px;
+    font-size: 13px;
+    color: var(--text-dim);
+}
+
+/* 6. LISTA DE LIBROS */
+.books-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0; /* Las tarjetas en el diseño parecen juntas con bordes compartidos */
+    background-color: var(--bg-container);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    height: fit-content;
+}
+
+/* Configuración especial de opacidad exigida para la tarjeta */
+.book-card {
+    display: flex;
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    gap: 20px;
+    color: var(--text-dim); /* 80% default */
+    transition: all 0.3s;
+}
+
+.book-card:last-child {
+    border-bottom: none;
+}
+
+/* Estado Hover: Todo cambia al 100% de opacidad (#FFFFFF) */
+.book-card:hover {
+    color: var(--text-main);
+}
+
+.book-icon-container {
+    font-size: 30px;
+    display: flex;
+    align-items: flex-start;
+    padding-top: 2px;
+}
+
+.book-icon-container img {
+    width: 22px;
+    height: 22px;
+}
+
+.book-details {
+    flex: 2;
+}
+
+.book-details h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+    color: inherit; /* Hereda el color del hover */
+}
+
+.book-sinopsis {
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.book-meta {
+    flex: 1;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.book-actions {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.icon-arrow {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding-top: 8px;
+    transition: transform 0.25s ease;
+}
+
+.icon-arrow img {
+    width: 14px;
+    height: 14px;
+}
+
+/* Cuando la tarjeta está colapsada, la flecha apunta hacia arriba */
+.book-card.collapsed .icon-arrow {
+    transform: rotate(180deg);
+}
+
+.book-card.collapsed .book-sinopsis,
+.book-card.collapsed .book-meta {
+    display: none;
+}
+
+.btn-reservar {
+    background-color: var(--btn-primary);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 8px 24px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+.btn-reservar:hover {
+    background-color: #5a0202; /* Un rojo un poco más claro al pasar el mouse */
+}
+
+/* 7. MODALES (Basado en modal.png) */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.85); /* Fondo oscuro translúcido */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-overlay.hidden { display: none; }
+
+.modal-content {
+    background-color: var(--bg-container);
+    border: 1px solid var(--btn-primary); /* Borde rojo según diseño */
+    padding: 30px;
+    border-radius: 8px;
+    width: 400px;
+    position: relative;
+    text-align: center;
+}
+
+.btn-close {
+    position: absolute;
+    top: 15px; right: 15px;
+    background: none; border: none;
+    color: var(--text-dim);
+    font-size: 20px; cursor: pointer;
+}
+
+.btn-close:hover { color: var(--text-main); }
+
+.modal-content h2 {
+    font-size: 16px; font-weight: 500;
+    margin-bottom: 20px; text-align: left;
+}
+
+#input-estudiante-id {
+    width: 100%; padding: 12px;
+    background-color: #2b1f1f; /* Ligero tono rojizo/gris para el input */
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    border-radius: 4px; margin-bottom: 15px;
+}
+
+.btn-primary {
+    width: 100%; padding: 12px;
+    background-color: var(--btn-primary);
+    color: var(--text-main);
+    border: 1px solid var(--btn-primary);
+    border-radius: 4px; cursor: pointer;
+    font-weight: 500; transition: background-color 0.3s;
+}
+
+.btn-primary:hover { background-color: #5a0202; }
+
+.feedback-msg { margin-top: 15px; font-size: 14px; text-align: left;}
+.msg-success { color: var(--notification-success); }
+.msg-error { color: var(--notification-error); }
+
+.success-text { font-size: 16px; margin-bottom: 20px; }
+
+.link-reservas {
+    color: var(--text-main);
+    text-decoration: underline; font-size: 14px;
+    display: inline-block; padding-top: 10px;
+}
+
+/* 8. TABLAS (Para Mis Reservas y Admin) */
+.table-section {
+    width: 100%;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--bg-container);
+    overflow: hidden;
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 14px;
+}
+
+.table-title { font-weight: 600; display: flex; align-items: center; gap: 10px; }
+.table-info { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+/* Contenedor con scroll interno: evita que la tabla crezca infinitamente
+   hacia abajo cuando se agregan más filas. Permite desplazarse con la
+   rueda del mouse dentro de un alto máximo fijo. */
+.table-scroll {
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+/* Scrollbar discreto acorde a la paleta oscura */
+.table-scroll::-webkit-scrollbar {
+    width: 8px;
+}
+.table-scroll::-webkit-scrollbar-track {
+    background: var(--bg-container);
+}
+.table-scroll::-webkit-scrollbar-thumb {
+    background-color: var(--btn-primary);
+    border-radius: 4px;
+}
+
+/* El encabezado de la tabla queda fijo (sticky) mientras se hace scroll */
+.data-table thead th {
+    position: sticky;
+    top: 0;
+    background-color: var(--bg-container);
+    z-index: 1;
+}
+
+.data-table th, .data-table td {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.data-table th {
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+/* Filas alternas intercalando los colores requeridos en Figma */
+.data-table tbody tr:nth-child(odd) { background-color: var(--table-bg-1); }
+.data-table tbody tr:nth-child(even) { background-color: var(--table-bg-2); }
+
+.btn-cancelar {
+    background-color: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--btn-primary);
+    padding: 5px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-cancelar:hover { background-color: var(--btn-primary); }
+
+/* 9. PESTAÑAS (ADMIN) */
+.tabs-header {
+    display: flex;
+    margin-bottom: 20px;
+}
+.tab-btn {
+    background-color: var(--table-bg-1);
+    color: var(--text-dim);
+    border: 1px solid var(--border-color);
+    padding: 10px 30px;
+    cursor: pointer;
+}
+.tab-btn.active {
+    background-color: #858585; /* Gris claro según el diseño */
+    color: var(--bg-main);
+    font-weight: 600;
+}
+
+/* Por defecto una pestaña está oculta; .active la muestra */
+.tab-content { display: none; width: 100%; }
+.tab-content.active { display: block; }
+
+/* La vista de Libros necesita layout en 2 columnas (formulario + tabla) cuando está activa */
+#view-libros.active {
+    display: flex;
+    gap: 0;
+}
+
+/* 10. PAGINACIÓN */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 25px 0;
+}
+
+.pagination-page {
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.pagination-page.active {
+    color: var(--text-main);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.pagination-arrow {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.pagination-arrow img {
+    width: 16px;
+    height: 16px;
+    /* El ícono base es una flecha hacia abajo; la rotamos para que apunte
+       a la derecha (siguiente) o a la izquierda (anterior), como en el diseño */
+    transform: rotate(-90deg);
+}
+
+.pagination-arrow:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.pagination-arrow.prev img {
+    transform: rotate(90deg);
+}
